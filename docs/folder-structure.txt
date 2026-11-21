@@ -1,0 +1,89 @@
+React-Template — Project Folder Structure
+==========================================
+(Vite + React + RTK + i18n + shadcn/ui)
+
+React-Template/
+│
+├── docs/                              # توثيق المشروع
+│   └── folder-structure.txt           # هذا الملف — شجرة الهيكل
+│
+├── public/                            # ملفات ثابتة تُخدم كما هي (بدون bundling)
+│   ├── vite.svg
+│   └── locales/                       # ترجمات i18next (تُحمّل عبر HTTP backend)
+│       ├── ar/                        # العربية
+│       │   ├── auth.json
+│       │   ├── common.json
+│       │   ├── dashboard.json
+│       │   ├── errors.json
+│       │   └── translation.json
+│       └── en/                        # الإنجليزية
+│           ├── auth.json
+│           ├── common.json
+│           ├── dashboard.json
+│           ├── errors.json
+│           └── translation.json
+│
+├── src/                               # كود التطبيق الرئيسي
+│   ├── main.jsx                       # نقطة الدخول — mount للـ React
+│   ├── App.jsx                        # الجذر: providers، router، error boundary
+│   │
+│   ├── assets/                        # صور، أيقونات، SVG
+│   │   └── react.svg
+│   │
+│   ├── components/
+│   │   ├── ErrorFallback.jsx          # واجهة الخطأ عند فشل Error Boundary
+│   │   ├── layout/                    #  Header, Sidebar, Footer, Shell
+│   │   ├── shared/                    #  مكوّنات مشتركة بين الصفحات
+│   │   └── ui/                        # مكوّنات shadcn/ui
+│   │       └── button.jsx
+│   │
+│   ├── i18n/
+│   │   └── i18n.js                      # إعداد i18next + تحميل namespaces
+│   │
+│   ├── lib/
+│   │   └── utils.js                   # أدوات مساعدة (مثل cn لـ Tailwind)
+│   │
+│   ├── pages/                         # صفحات المسارات (route-level views)
+│   │   └── HomePage.jsx
+│   │
+│   ├── routes/
+│   │   ├── router.jsx                 # تعريف React Router (createBrowserRouter)
+│   │   └── RouteError.jsx             # صفحة خطأ المسار
+│   │
+│   ├── rtk/                           # Redux Toolkit
+│   │   ├── store.js                   # configureStore
+│   │   ├── rootReducers.js            # دمج الـ reducers
+│   │   └── persist.js                 # redux-persist
+│   │
+│   ├── services/                      # طبقة API والمصادقة
+│   │   ├── api.js                     # Axios instance + interceptors
+│   │   ├── auth.storage.js            # تخزين التوكنات (localStorage)
+│   │   └── refresh.token.js           # تجديد access token
+│   │
+│   └── styles/
+│       └── globals.css                # أنماط عامة + Tailwind
+│
+├── .vscode/
+│   └── settings.json                  # إعدادات المحرر (محلي)
+│
+├── .env                               # متغيرات البيئة (لا تُرفع للـ git إن أُضيفت لـ .gitignore)
+├── .eslintrc                          # ESLint (إعداد قديم/مكمّل)
+├── .gitignore
+├── components.json                    # إعداد shadcn/ui CLI
+├── eslint.config.js                   # ESLint flat config
+├── index.html                         # HTML entry لـ Vite
+├── jsconfig.json                      # مسارات الـ alias (@ → src)
+├── package.json
+├── package-lock.json
+├── README.md
+└── vite.config.js                     # إعداد Vite + plugins + alias
+
+
+────────────────────────────────────────────────────────────────────────────
+اتفاقيات مقترحة عند التوسع
+────────────────────────────────────────────────────────────────────────────
+src/features/<name>/     → slice + components + hooks خاصة بميزة
+src/components/layout/   → AppLayout, Navbar, Sidebar
+src/components/shared/   → DataTable, Modal, Form wrappers
+src/pages/               → صفحة واحدة لكل route رئيسي
+public/locales/<lang>/   → namespace جديد = ملف JSON جديد
