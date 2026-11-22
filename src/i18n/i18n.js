@@ -1,37 +1,25 @@
+// i18next setup: English and Arabic.
+// The words live in public/locales/en/translation.json and public/locales/ar/translation.json
+// Use in a component: const { t } = useTranslation();  then  t("nav.home")
 import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
-import HttpApi from "i18next-http-backend"; // if we load translation files from backend
+import HttpApi from "i18next-http-backend";
 import { initReactI18next } from "react-i18next";
 
 i18n
-  .use(initReactI18next) // passes i18n down to react-i18next
+  .use(initReactI18next)
   .use(LanguageDetector)
   .use(HttpApi)
   .init({
-    // lng: "en", // if you're using a language detector, do not define the lng option
-    fallbackLng: "en", // Default Lng:  لو استعملت لغة مش موجوده
+    fallbackLng: "en",
+    supportedLngs: ["en", "ar"],
+    load: "languageOnly", // "ar-EG" -> "ar"
     detection: {
-      order: [
-        "cookie",
-        "htmlTag",
-        "hash",
-        "localStorage",
-        "sessionStorage",
-        "navigator",
-        "path",
-        "subdomain",
-      ],
-      caches: ["cookie"],
+      order: ["localStorage", "navigator"],
+      caches: ["localStorage"], // remember the chosen language
     },
-
-    // comment here if we use more than one file for translations like (common.json, auth.json, dashboard.json, errors.json):
-    // ns: ["common"], // namespaces اللي تتحمل بالبداية
-    // defaultNS: "common",
-
     backend: {
       loadPath: "/locales/{{lng}}/translation.json",
-      // هنستخدم ده لو مقسمين ملفات الترجمه لاكتر من ملف
-      // loadPath: "/locales/{{lng}}/{{ns}}.json",
     },
     interpolation: {
       escapeValue: false,

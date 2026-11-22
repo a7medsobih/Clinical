@@ -3,7 +3,6 @@ import { AlertTriangle, Home, RefreshCcw, Bug } from "lucide-react";
 
 function RouteError() {
   const error = useRouteError();
-  console.log(import.meta.env);
 
   let title = "Something went wrong";
   let message = "An unexpected error occurred.";
