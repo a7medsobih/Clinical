@@ -1,16 +1,44 @@
-# React + Vite
+# Clinical – Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website of **Clinical**, a clinic appointment booking project (CS508 graduation project).
+The API lives in the `Clinical-backend` folder: start it first.
 
-Currently, two official plugins are available:
+**Stack:** React 19 + Vite, React Router, Axios, Tailwind CSS 4, shadcn/ui, i18next (Arabic / English), react-leaflet (clinic map), react-chartjs-2 (doctor reports). JavaScript only.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Run it
 
-## React Compiler
+```bash
+npm install
+# .env must contain the API address (note the /api at the end):
+#   VITE_API_URL=http://localhost:5001/api
+npm run dev        # http://localhost:5174
+```
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+Demo accounts (made by the backend seed): `admin@clinical.com / Admin@123`, `doctor@clinical.com / Doctor@123`, `patient@clinical.com / Patient@123`.
 
-## Expanding the ESLint configuration
+## Folders
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+public/locales/en|ar/translation.json   all the words, in English and Arabic
+src/
+  main.jsx, App.jsx        start the app, set the page direction (rtl for Arabic)
+  assets/logo.png
+  context/AuthContext.jsx  the logged-in user (login, register, logout)
+  services/api.js          axios instance (adds the token), errorMessage(), fileUrl()
+  hooks/useFetch.js        load data with { data, loading, error, reload }
+  lib/format.js            friendly dates, times and money
+  i18n/i18n.js             i18next setup
+  routes/router.jsx        every page and who can open it
+  components/
+    ui/                    shadcn components (button, input, dialog, ...)
+    layout/                Navbar, NotificationBell, LanguageToggle, Footer, AppLayout
+    shared/                PageHeader, EmptyState, ErrorState, StatusBadge, ConfirmDialog,
+                           DoctorCard, BookingPanel, FullDayNotice, VisitTimeline, ...
+  pages/                   Home, Login, Register, Search, DoctorProfile, MyAppointments, MyRecords, Profile
+    doctor/                Dashboard, Clinic, Schedule, Diagnosis, Reports
+    admin/                 Stats, Doctors, AddDoctor, Patients, Specialties
+```
+
+## Adding text
+
+Never write words directly in a page. Add a key to **both** `public/locales/en/translation.json` and `public/locales/ar/translation.json`, then use it: `t("section.key")`.
