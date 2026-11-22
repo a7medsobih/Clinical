@@ -23,7 +23,12 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]', argsIgnorePattern: '^[A-Z_]' }],
     },
+  },
+  // shadcn components and the auth context also export small helpers next to the component
+  {
+    files: ['src/components/ui/**', 'src/context/**'],
+    rules: { 'react-refresh/only-export-components': 'off' },
   },
 ])
