@@ -1,47 +1,29 @@
+// One axios instance for the whole website. It adds the login token to every request.
 import axios from "axios";
+import i18n from "@/i18n/i18n";
 import { authStorage } from "./auth.storage";
 
-// uncomment لو المشروع محتاج refresh
-// import { refreshToken } from "./refresh.token";
+export const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
-const API_URL = import.meta.env.VITE_API_URL;
-
-const api = axios.create({
-  baseURL: API_URL,
-  withCredentials: false,
-  headers: {
-    Accept: "application/json",
-  },
-});
+const api = axios.create({ baseURL: API_URL });
 
 api.interceptors.request.use((config) => {
   const token = authStorage.get();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-
-  // JSON vs FormData
-  if (config.data instanceof FormData) {
-    delete config.headers["Content-Type"];
-  } else if (config.data && typeof config.data === "object") {
-    config.headers["Content-Type"] = "application/json";
-  }
-
   return config;
 });
 
-api.interceptors.response.use(
-  (res) => res,
-  async (error) => {
-    const original = error.config;
+// The error text to show the user (the server sends { message })
+export function errorMessage(error) {
+  if (!error.response) return i18n.t("errors.network");
+  return error.response.data?.message || i18n.t("errors.server");
+}
 
-    if (error?.response?.status === 401 && !original._retry) {
-      original._retry = true;
-      // return refreshToken(original);
-    }
-
-    return Promise.reject(error);
-  },
-);
+// Full link of an uploaded file, e.g. "/uploads/123.pdf" -> "http://localhost:5000/uploads/123.pdf"
+export function fileUrl(path) {
+  return API_URL.replace(/\/api\/?$/, "") + path;
+}
 
 export default api;

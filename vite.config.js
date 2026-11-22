@@ -15,14 +15,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "src"),
     },
   },
-  // server: {
-  //   port: 3000,
-  //   proxy: {
-  //     "/api": {
-  //       target: "http://smartcity.tryasp.net",
-  //       changeOrigin: true,
-  //       secure: false,
-  //     },
-  //   },
-  // },
+  // The website always runs on port 5174.
+  // It must match CLIENT_URL in the backend .env, or the browser blocks the API calls (CORS).
+  server: {
+    port: 5174,
+    strictPort: true,
+  },
 });
