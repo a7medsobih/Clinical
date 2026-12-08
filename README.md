@@ -1,6 +1,6 @@
 # Clinical – Website
 
-The website of **Clinical**, a clinic appointment booking project (CS508 graduation project).
+**Clinical** is a website for finding doctors and booking clinic appointments.
 The API lives in the `Clinical-backend` folder: start it first.
 
 **Stack:** React 19 + Vite, React Router, Axios, Tailwind CSS 4, shadcn/ui, i18next (Arabic / English), react-leaflet (clinic map), react-chartjs-2 (doctor reports). JavaScript only.
